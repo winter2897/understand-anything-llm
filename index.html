@@ -25,6 +25,11 @@
   --tip:#1f8a55; --tip-bg:rgba(31,138,85,.08);
   --analogy:#7c4dff; --analogy-bg:rgba(124,77,255,.08);
   --warn:#b8870f; --warn-bg:rgba(184,135,15,.09);
+  /* legacy aliases used by inline styles inside content pages (SVG diagrams, highlighted text).
+     Defined via var() so they auto-adapt to dark mode + the green accent. */
+  --heading:var(--ink); --text-soft:var(--ink-soft); --muted:var(--ink-mute);
+  --accent:var(--blueprint); --accent-soft:var(--blueprint-tint);
+  --border:var(--rule-soft); --bg-soft:var(--bg-surface);
   --header-h:64px;
 }
 html[data-theme="dark"]{
@@ -335,8 +340,11 @@ body.js-anim .ascii-rule.in-view{clip-path:inset(0 0 0 0)}
 
 /* ===== glossary aggregate page ===== */
 .gloss-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 4px;position:sticky;top:var(--header-h);background:var(--bg);padding:12px 0;z-index:6;border-bottom:1px solid var(--rule-soft)}
-#glossaryFilter{flex:1;min-width:220px;font-family:var(--font-mono);font-size:.9rem;color:var(--ink);background:var(--bg-surface);border:1px solid var(--rule-soft);padding:10px 14px;outline:none}
-#glossaryFilter:focus{border-color:var(--blueprint)}
+.gloss-search{flex:1;min-width:220px;display:flex;align-items:center;gap:10px;background:var(--bg-surface);border:1px solid var(--rule-soft);padding:0 14px}
+.gloss-search:focus-within{border-color:var(--blueprint)}
+.gloss-search svg{flex-shrink:0;color:var(--ink-mute)}
+.gloss-search:focus-within svg{color:var(--blueprint)}
+#glossaryFilter{flex:1;min-width:0;font-family:var(--font-body);font-size:1rem;color:var(--ink);background:transparent;border:none;padding:11px 0;outline:none}
 .gloss-count{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-mute);white-space:nowrap}
 .gloss-empty{font-family:var(--font-mono);font-size:.85rem;color:var(--ink-mute);padding:18px 0}
 .gloss-sec{margin:32px 0}
@@ -382,7 +390,7 @@ body.js-anim .ascii-rule.in-view{clip-path:inset(0 0 0 0)}
   <div class="cp-panel" role="dialog" aria-modal="true" aria-label="Tìm kiếm">
     <div class="cp-search-row">
       <span style="color:var(--ink-mute);display:inline-flex"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></span>
-      <input class="cp-input" id="cpInput" type="text" placeholder="Tìm paper, trang, thuật ngữ..." autocomplete="off" spellcheck="false">
+      <input class="cp-input" id="cpInput" type="text" placeholder="Tìm paper, trang, thuật ngữ..." aria-label="Tìm kiếm toàn site" autocomplete="off" spellcheck="false">
       <span class="cp-kbd" data-cp-close>ESC</span>
     </div>
     <ul class="cp-results" id="cpResults"></ul>
@@ -3831,7 +3839,10 @@ body.js-anim .ascii-rule.in-view{clip-path:inset(0 0 0 0)}
   <h1>Thuật ngữ — Tổng hợp toàn bộ</h1>
   <p class="lead">Toàn bộ thuật ngữ của 14 mục (phần nhập môn + 13 paper) gom về một chỗ — tổng cộng 173 mục. Mỗi bảng giữ nguyên ngữ cảnh của paper gốc; gõ vào ô bên dưới để lọc nhanh trên toàn bộ.</p>
   <div class="gloss-tools">
-    <input id="glossaryFilter" type="text" placeholder="🔎  Lọc thuật ngữ trên toàn trang... (vd: attention, lượng tử, LoRA)" autocomplete="off" spellcheck="false">
+    <div class="gloss-search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+      <input id="glossaryFilter" type="text" placeholder="Lọc thuật ngữ trên toàn trang... (vd: attention, lượng tử, LoRA)" aria-label="Lọc thuật ngữ" autocomplete="off" spellcheck="false">
+    </div>
     <span class="gloss-count" id="glossCount">173 thuật ngữ</span>
   </div>
   <p class="gloss-empty" id="glossEmpty" hidden>Không có thuật ngữ nào khớp. Thử từ khóa khác.</p>
@@ -4870,7 +4881,7 @@ const NAV = [
      {id:"p0-inference",  title:"Suy luận, Context & Phần cứng"},
      {id:"p0-glossary",   title:"Bảng tra cứu thuật ngữ nền"},
   ]},
-  {type:"group", num:"01", cat:"KIẾN TRÚC", title:"Attention Is All You Need", desc:"Transformer — nền móng của tất cả các mô hình ngôn ngữ hiện đại.", paper:"https://arxiv.org/abs/1706.03762", done:true, children:[
+  {type:"group", num:"01", cat:"KIẾN TRÚC", title:"Attention Is All You Need", desc:"Transformer — nền móng của tất cả các mô hình ngôn ngữ hiện đại.", paper:"https://arxiv.org/pdf/1706.03762", done:true, children:[
      {id:"p1-overview",   title:"Tổng quan & vì sao quan trọng"},
      {id:"p1-rnn",        title:"Bối cảnh: vấn đề của RNN"},
      {id:"p1-attention",  title:"Attention là gì? (ELI5)"},
@@ -4882,7 +4893,7 @@ const NAV = [
      {id:"p1-training",   title:"Huấn luyện & Kết quả"},
      {id:"p1-glossary",   title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"02", cat:"QUY MÔ", title:"GPT-3: Few-Shot Learners", desc:"Mô hình đủ lớn thì học chỉ qua vài ví dụ — không cần fine-tuning.", paper:"https://arxiv.org/abs/2005.14165", done:true, children:[
+  {type:"group", num:"02", cat:"QUY MÔ", title:"GPT-3: Few-Shot Learners", desc:"Mô hình đủ lớn thì học chỉ qua vài ví dụ — không cần fine-tuning.", paper:"https://arxiv.org/pdf/2005.14165", done:true, children:[
      {id:"p2-overview",    title:"Tổng quan & vì sao quan trọng"},
      {id:"p2-problem",     title:"Vấn đề: fine-tuning tốn kém"},
      {id:"p2-incontext",   title:"In-context learning (ELI5)"},
@@ -4893,7 +4904,7 @@ const NAV = [
      {id:"p2-limits",      title:"Hạn chế & tác động xã hội"},
      {id:"p2-glossary",    title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"03", cat:"KIẾN TRÚC", title:"ResNet: Deep Residual Learning", desc:"Kết nối tắt giúp mạng rất sâu vẫn học được.", paper:"https://arxiv.org/abs/1512.03385", done:true, children:[
+  {type:"group", num:"03", cat:"KIẾN TRÚC", title:"ResNet: Deep Residual Learning", desc:"Kết nối tắt giúp mạng rất sâu vẫn học được.", paper:"https://arxiv.org/pdf/1512.03385", done:true, children:[
      {id:"p3-overview",   title:"Tổng quan & vì sao quan trọng"},
      {id:"p3-degradation",title:"Nghịch lý: sâu hơn lại tệ hơn"},
      {id:"p3-residual",   title:"Ý tưởng: học phần dư"},
@@ -4902,7 +4913,7 @@ const NAV = [
      {id:"p3-results",    title:"Kết quả & di sản"},
      {id:"p3-glossary",   title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"04", cat:"QUY LUẬT", title:"Scaling Laws (Kaplan)", desc:"Càng nhiều dữ liệu/tham số càng giỏi — theo một công thức power law.", paper:"https://arxiv.org/abs/2001.08361", done:true, children:[
+  {type:"group", num:"04", cat:"QUY LUẬT", title:"Scaling Laws (Kaplan)", desc:"Càng nhiều dữ liệu/tham số càng giỏi — theo một công thức power law.", paper:"https://arxiv.org/pdf/2001.08361", done:true, children:[
      {id:"p4-overview",   title:"Tổng quan & vì sao quan trọng"},
      {id:"p4-powerlaw",   title:"Power law là gì? (ELI5)"},
      {id:"p4-findings",   title:"Các phát hiện chính"},
@@ -4911,7 +4922,7 @@ const NAV = [
      {id:"p4-implications",title:"Ý nghĩa & hạn chế"},
      {id:"p4-glossary",   title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"05", cat:"QUY LUẬT", title:"Chinchilla: Compute-Optimal", desc:"Cân bằng dữ liệu và kích thước mô hình cho tối ưu compute.", paper:"https://arxiv.org/abs/2203.15556", done:true, children:[
+  {type:"group", num:"05", cat:"QUY LUẬT", title:"Chinchilla: Compute-Optimal", desc:"Cân bằng dữ liệu và kích thước mô hình cho tối ưu compute.", paper:"https://arxiv.org/pdf/2203.15556", done:true, children:[
      {id:"p5-overview",   title:"Tổng quan & vì sao quan trọng"},
      {id:"p5-problem",    title:"Mô hình bị 'thiếu ăn' dữ liệu"},
      {id:"p5-finding",    title:"Phát hiện: nhân đôi cả hai"},
@@ -4919,7 +4930,7 @@ const NAV = [
      {id:"p5-implications",title:"Ý nghĩa & hạn chế"},
      {id:"p5-glossary",   title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"06", cat:"DIỄN GIẢI", title:"FFN as Key-Value Memories", desc:"Mạng feed-forward lưu kiến thức như một bộ nhớ key-value.", paper:"https://arxiv.org/abs/2012.14913", done:true, children:[
+  {type:"group", num:"06", cat:"DIỄN GIẢI", title:"FFN as Key-Value Memories", desc:"Mạng feed-forward lưu kiến thức như một bộ nhớ key-value.", paper:"https://arxiv.org/pdf/2012.14913", done:true, children:[
      {id:"p6-overview",   title:"Tổng quan & vì sao quan trọng"},
      {id:"p6-recap",      title:"Nhắc lại: FFN là gì?"},
      {id:"p6-keyvalue",   title:"FFN = bộ nhớ key-value"},
@@ -4928,7 +4939,7 @@ const NAV = [
      {id:"p6-aggregation",title:"Gộp bộ nhớ & tinh chỉnh"},
      {id:"p6-glossary",   title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"07", cat:"DIỄN GIẢI", title:"ROME: Locating & Editing Facts", desc:"Tìm và 'sửa' một sự thật cụ thể bên trong mô hình.", paper:"https://arxiv.org/abs/2202.05262", done:true, children:[
+  {type:"group", num:"07", cat:"DIỄN GIẢI", title:"ROME: Locating & Editing Facts", desc:"Tìm và 'sửa' một sự thật cụ thể bên trong mô hình.", paper:"https://arxiv.org/pdf/2202.05262", done:true, children:[
      {id:"p7-overview",   title:"Tổng quan & vì sao quan trọng"},
      {id:"p7-question",   title:"Kiến thức nằm ở đâu?"},
      {id:"p7-tracing",    title:"Causal tracing: cách định vị"},
@@ -4937,7 +4948,7 @@ const NAV = [
      {id:"p7-results",    title:"Kết quả, ý nghĩa & rủi ro"},
      {id:"p7-glossary",   title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"08", cat:"SUY LUẬN", title:"Chain-of-Thought Prompting", desc:"Bảo mô hình 'suy nghĩ từng bước' để giỏi suy luận hơn.", paper:"https://arxiv.org/abs/2201.11903", done:true, children:[
+  {type:"group", num:"08", cat:"SUY LUẬN", title:"Chain-of-Thought Prompting", desc:"Bảo mô hình 'suy nghĩ từng bước' để giỏi suy luận hơn.", paper:"https://arxiv.org/pdf/2201.11903", done:true, children:[
      {id:"p8-overview",   title:"Tổng quan & vì sao quan trọng"},
      {id:"p8-problem",    title:"Vì sao mô hình lớn vẫn dở suy luận"},
      {id:"p8-method",     title:"Chain-of-Thought là gì"},
@@ -4946,7 +4957,7 @@ const NAV = [
      {id:"p8-why",        title:"Vì sao nó hiệu quả? (ablation)"},
      {id:"p8-glossary",   title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"09", cat:"CĂN CHỈNH", title:"InstructGPT (RLHF)", desc:"Dạy mô hình làm theo ý người dùng bằng phản hồi của con người.", paper:"https://arxiv.org/abs/2203.02155", done:true, children:[
+  {type:"group", num:"09", cat:"CĂN CHỈNH", title:"InstructGPT (RLHF)", desc:"Dạy mô hình làm theo ý người dùng bằng phản hồi của con người.", paper:"https://arxiv.org/pdf/2203.02155", done:true, children:[
      {id:"p9-overview",   title:"Tổng quan & vì sao quan trọng"},
      {id:"p9-problem",    title:"Vấn đề căn chỉnh (alignment)"},
      {id:"p9-method",     title:"RLHF: ba bước"},
@@ -4955,7 +4966,7 @@ const NAV = [
      {id:"p9-limits",     title:"Hạn chế & căn chỉnh cho ai?"},
      {id:"p9-glossary",   title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"10", cat:"AN TOÀN", title:"Constitutional AI", desc:"Dạy AI tự tuân theo một bộ nguyên tắc — không cần nhãn người.", paper:"https://arxiv.org/abs/2212.08073", done:true, children:[
+  {type:"group", num:"10", cat:"AN TOÀN", title:"Constitutional AI", desc:"Dạy AI tự tuân theo một bộ nguyên tắc — không cần nhãn người.", paper:"https://arxiv.org/pdf/2212.08073", done:true, children:[
      {id:"p10-overview",  title:"Tổng quan & vì sao quan trọng"},
      {id:"p10-problem",   title:"Vấn đề: nhãn người đắt & né tránh"},
      {id:"p10-sl",        title:"Giai đoạn SL: phê bình → sửa"},
@@ -4963,7 +4974,7 @@ const NAV = [
      {id:"p10-results",   title:"Kết quả: vô hại mà không né"},
      {id:"p10-glossary",  title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"11", cat:"TINH CHỈNH", title:"LoRA", desc:"Tinh chỉnh mô hình lớn mà tốn rất ít tài nguyên.", paper:"https://arxiv.org/abs/2106.09685", done:true, children:[
+  {type:"group", num:"11", cat:"TINH CHỈNH", title:"LoRA", desc:"Tinh chỉnh mô hình lớn mà tốn rất ít tài nguyên.", paper:"https://arxiv.org/pdf/2106.09685", done:true, children:[
      {id:"p11-overview",  title:"Tổng quan & vì sao quan trọng"},
      {id:"p11-problem",   title:"Vấn đề: full fine-tuning quá đắt"},
      {id:"p11-idea",      title:"Ý tưởng: cập nhật có hạng thấp"},
@@ -4971,7 +4982,7 @@ const NAV = [
      {id:"p11-results",   title:"Lợi ích & không thêm độ trễ"},
      {id:"p11-glossary",  title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"12", cat:"TINH CHỈNH", title:"QLoRA", desc:"LoRA + nén số — chạy được trên một GPU thường.", paper:"https://arxiv.org/abs/2305.14314", done:true, children:[
+  {type:"group", num:"12", cat:"TINH CHỈNH", title:"QLoRA", desc:"LoRA + nén số — chạy được trên một GPU thường.", paper:"https://arxiv.org/pdf/2305.14314", done:true, children:[
      {id:"p12-overview",  title:"Tổng quan & vì sao quan trọng"},
      {id:"p12-problem",   title:"Vấn đề: mô hình gốc vẫn quá to"},
      {id:"p12-quant",     title:"Lượng tử hoá là gì"},
@@ -4979,7 +4990,7 @@ const NAV = [
      {id:"p12-results",   title:"Guanaco & chất lượng dữ liệu"},
      {id:"p12-glossary",  title:"Tóm tắt & Thuật ngữ"},
   ]},
-  {type:"group", num:"13", cat:"NÉN", title:"GPTQ", desc:"Nén mô hình để suy luận nhanh, nhẹ hơn trên ít GPU.", paper:"https://arxiv.org/abs/2210.17323", done:true, children:[
+  {type:"group", num:"13", cat:"NÉN", title:"GPTQ", desc:"Nén mô hình để suy luận nhanh, nhẹ hơn trên ít GPU.", paper:"https://arxiv.org/pdf/2210.17323", done:true, children:[
      {id:"p13-overview",  title:"Tổng quan & vì sao quan trọng"},
      {id:"p13-problem",   title:"Vấn đề: nén để suy luận"},
      {id:"p13-idea",      title:"Ý tưởng: nén rồi đền bù lỗi"},
